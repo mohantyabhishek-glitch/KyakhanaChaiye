@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Recipe Finder</title>
+  <meta
+    name="description"
+    content="Enter your available ingredients and discover delicious recipes with Smart Recipe Finder."
+  />
+  <!-- Friendly, rounded typography with clean system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle animated pastel background blobs -->
+  <div class="bg-decoration" aria-hidden="true">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+    <div class="bg-blob bg-blob-3"></div>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandHomeBtn" aria-label="Smart Recipe Finder Home">
+        <span class="brand-logo" id="headerLogoSlot" aria-hidden="true"></span>
+        <span class="brand-name">Smart Recipe Finder</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <button
+          type="button"
+          class="nav-favourites-btn"
+          id="navFavouritesBtn"
+          aria-pressed="false"
+        >
+          <span class="nav-heart-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </span>
+          <span>My Favourites</span>
+          <span class="fav-count-badge" id="favCountBadge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero-section">
+      <div class="container hero-card">
+        <!-- Floating Cartoon Vegetables around the Hero -->
+        <div class="floating-veggies" aria-hidden="true">
+          <div class="float-veggie veggie-tomato" id="veggieTomato"></div>
+          <div class="float-veggie veggie-carrot" id="veggieCarrot"></div>
+          <div class="float-veggie veggie-onion" id="veggieOnion"></div>
+          <div class="float-veggie veggie-potato" id="veggiePotato"></div>
+          <div class="float-veggie veggie-broccoli" id="veggieBroccoli"></div>
+        </div>
+
+        <div class="hero-grid">
+          <!-- Left Column: Heading, Search & Category Filters -->
+          <div class="hero-content">
+            <div class="hero-pill">
+              <span class="hero-pill-dot"></span>
+              <span>Cozy Kitchen Assistant</span>
+            </div>
+
+            <h1 class="hero-title">What's cooking today?</h1>
+            <p class="hero-subtitle">
+              Enter your available ingredients and discover delicious recipes!
+            </p>
+
+            <!-- Ingredient Search Bar -->
+            <form class="search-form" id="searchForm" role="search" aria-label="Search recipes by ingredients">
+              <div class="search-input-wrap">
+                <span class="search-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="ingredientInput"
+                  class="search-input"
+                  placeholder="e.g. tomato, onion, garlic, egg..."
+                  value="tomato, onion"
+                  autocomplete="off"
+                  aria-label="Enter available ingredients separated by commas"
+                />
+                <button
+                  type="button"
+                  id="clearSearchBtn"
+                  class="clear-search-btn"
+                  aria-label="Clear ingredients"
+                  title="Clear ingredients"
+                >
+                  &times;
+                </button>
+              </div>
+              <button type="submit" class="search-btn" id="searchBtn">
+                <span>Find Recipes</span>
+              </button>
+            </form>
+
+            <!-- Quick-pick Pantry Ingredient Chips -->
+            <div class="quick-ingredients" aria-label="Quick add ingredients">
+              <span class="quick-label">Quick add:</span>
+              <button type="button" class="quick-chip" data-ingredient="tomato">Tomato</button>
+              <button type="button" class="quick-chip" data-ingredient="carrot">Carrot</button>
+              <button type="button" class="quick-chip" data-ingredient="onion">Onion</button>
+              <button type="button" class="quick-chip" data-ingredient="potato">Potato</button>
+              <button type="button" class="quick-chip" data-ingredient="broccoli">Broccoli</button>
+              <button type="button" class="quick-chip" data-ingredient="egg">Egg</button>
+              <button type="button" class="quick-chip" data-ingredient="chicken">Chicken</button>
+            </div>
+
+            <!-- Food Category Filters -->
+            <div class="category-filters" role="tablist" aria-label="Food categories">
+              <button type="button" class="category-pill active" data-category="All" role="tab" aria-selected="true">
+                All
+              </button>
+              <button type="button" class="category-pill" data-category="Breakfast" role="tab" aria-selected="false">
+                Breakfast
+              </button>
+              <button type="button" class="category-pill" data-category="Lunch" role="tab" aria-selected="false">
+                Lunch
+              </button>
+              <button type="button" class="category-pill" data-category="Dinner" role="tab" aria-selected="false">
+                Dinner
+              </button>
+              <button type="button" class="category-pill" data-category="Snacks" role="tab" aria-selected="false">
+                Snacks
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Cute Animated Cartoon Chef & Steaming Pot -->
+          <div class="hero-illustration" aria-hidden="true">
+            <div class="chef-stage">
+              <div class="chef-backdrop-circle"></div>
+              <div class="chef-float-wrapper" id="heroChefSlot"></div>
+              <div class="pot-float-wrapper" id="heroPotSlot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RECIPE SUGGESTIONS SECTION ================= -->
+    <section class="recipes-section" aria-live="polite">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-heading" id="recipesSectionHeading">Recipe Suggestions</h2>
+            <p class="section-subheading" id="recipesSectionSubheading">
+              Showing tasty matches based on your ingredients
+            </p>
+          </div>
+
+          <div class="section-actions">
+            <button type="button" class="back-suggestions-btn hidden" id="backToSuggestionsBtn">
+              &larr; Back to Suggestions
+            </button>
+            <span class="results-count-pill" id="resultsCountPill">0 recipes</span>
+          </div>
+        </div>
+
+        <!-- Recommendation Mode Toggle (Exact Match vs Flexible Match) -->
+        <div class="match-mode-bar" id="matchModeBar">
+          <div class="match-mode-toggle" role="group" aria-label="Recommendation mode">
+            <button
+              type="button"
+              class="mode-toggle-btn active"
+              id="exactModeBtn"
+              data-mode="exact"
+              aria-pressed="true"
+            >
+              Exact Match
+            </button>
+            <button
+              type="button"
+              class="mode-toggle-btn"
+              id="flexibleModeBtn"
+              data-mode="flexible"
+              aria-pressed="false"
+            >
+              Flexible Match
+            </button>
+          </div>
+
+          <label class="substitutes-toggle">
+            <input type="checkbox" id="allowSubstitutesCheckbox" />
+            <span>Allow substitutions (e.g. sweet potato)</span>
+          </label>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading-state hidden" id="loadingState" role="status">
+          <div class="loading-pot" id="loadingPotSlot" aria-hidden="true"></div>
+          <p class="loading-text">Simmering fresh recipe ideas for you...</p>
+        </div>
+
+        <!-- Recipe Cards Grid -->
+        <div class="recipes-grid" id="recipesGrid"></div>
+
+        <!-- Empty State (Cute Cartoon Cooking Bowl with Vegetables) -->
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-illustration" id="emptyBowlSlot" aria-hidden="true"></div>
+          <h3 class="empty-title" id="emptyTitle">No matching recipes found!</h3>
+          <p class="empty-message" id="emptyMessage">
+            Our kitchen bowl is waiting! Try entering common ingredients like tomato, onion, egg, or switch back to "All" categories.
+          </p>
+          <button type="button" class="empty-reset-btn" id="emptyResetBtn">
+            Show Popular Recipes
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= RECIPE DETAILS MODAL ================= -->
+  <div
+    class="modal-backdrop hidden"
+    id="recipeModalBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalRecipeTitle"
+  >
+    <div class="recipe-modal" id="recipeModal">
+      <button
+        type="button"
+        class="modal-close-btn"
+        id="modalCloseBtn"
+        aria-label="Close recipe details"
+      >
+        &times;
+      </button>
+
+      <div class="modal-hero">
+        <div class="modal-illustration" id="modalIllustrationSlot" aria-hidden="true"></div>
+        <div class="modal-meta">
+          <div class="modal-badges">
+            <span class="modal-match-badge" id="modalMatchBadge">0% Match</span>
+            <span class="modal-category-badge" id="modalCategoryBadge">Recipe</span>
+          </div>
+          <h2 class="modal-title" id="modalRecipeTitle">Recipe Name</h2>
+          <p class="modal-cuisine" id="modalCuisine">Source recipe details</p>
+
+          <div class="modal-actions-row">
+            <button type="button" class="save-fav-btn" id="modalSaveFavBtn">
+              <span class="save-fav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </span>
+              <span id="modalSaveFavText">Save to Favourites</span>
+            </button>
+
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-source-link hidden"
+              id="modalSourceLink"
+            >
+              View Original Source &#8599;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <!-- Required Ingredients Checklist -->
+        <div class="modal-section">
+          <div class="modal-section-head">
+            <h3>Required Ingredients</h3>
+            <span class="ingredient-progress-text" id="modalIngredientStats">0 of 0 ready</span>
+          </div>
+          <ul class="ingredients-checklist" id="modalIngredientsList"></ul>
+        </div>
+
+        <!-- Simple Cooking Instructions -->
+        <div class="modal-section">
+          <h3>Cooking Instructions</h3>
+          <ol class="instructions-list" id="modalInstructionsList"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Made with love &amp; fresh ingredients &bull; Powered by Web Recipe Search</p>
+    </div>
+  </footer>
+
+  <!-- Scripts: illustrations first, then application logic -->
+  <script src="illustrations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
