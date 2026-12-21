@@ -14,10 +14,10 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
 const TAVILY_SEARCH_ENDPOINT = "https://api.tavily.com/search";
-const SEARCH_TIMEOUT_MS = 10000;
-const PAGE_FETCH_TIMEOUT_MS = 6000;
+const SEARCH_TIMEOUT_MS = 5000;
+const PAGE_FETCH_TIMEOUT_MS = 4000;
 const MAX_SEARCH_INGREDIENTS = 6;
-const MAX_CANDIDATE_PAGES = 10;
+const MAX_CANDIDATE_PAGES = 8;
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
 
 // In-memory caches to reduce redundant external API and page requests
@@ -746,12 +746,14 @@ if (require.main === module) {
   startServer(PORT);
 }
 
-module.exports = {
-  app,
-  buildSearchQuery,
-  extractRecipeFromHtml,
-  formatIsoDuration,
-  mapRecipeToAppCategories,
-  normalizeSearchCandidates,
-  parseIngredientsQuery,
-};
+// Export Express app directly for Vercel Serverless Functions,
+// while attaching helpers so test scripts can import them cleanly.
+app.app = app;
+app.buildSearchQuery = buildSearchQuery;
+app.extractRecipeFromHtml = extractRecipeFromHtml;
+app.formatIsoDuration = formatIsoDuration;
+app.mapRecipeToAppCategories = mapRecipeToAppCategories;
+app.normalizeSearchCandidates = normalizeSearchCandidates;
+app.parseIngredientsQuery = parseIngredientsQuery;
+
+module.exports = app;

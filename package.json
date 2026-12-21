@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Smart Recipe Finder powered by Node.js, Express, Tavily Web Search API, and Schema.org JSON-LD recipe extraction.",
   "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js"
